@@ -14,4 +14,7 @@ public interface EmulatorConfig extends Config {
 
     @Key("device.avd")
     String deviceAvd();
+
+    @Key("hub.url")
+    String hubUrl();
 }

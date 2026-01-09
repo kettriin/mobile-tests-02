@@ -7,7 +7,7 @@ import org.aeonbits.owner.Config.Sources;
         "classpath:remote.properties"
 })
 
-public interface WikiConfig extends Config {
+public interface BrowserstackConfig extends Config {
 
     @Key("browserstack.user")
     String browserstackUser();
@@ -23,4 +23,7 @@ public interface WikiConfig extends Config {
 
     @Key("androidVersion")
     String androidVersion();
+
+    @Key("hubUrl")
+    String hubUrl();
 }

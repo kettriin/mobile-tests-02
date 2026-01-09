@@ -11,4 +11,7 @@ public interface RealConfig extends Config {
 
     @Key("device.name")
     String deviceName();
+
+    @Key("hub.url")
+    String hubUrl();
 }

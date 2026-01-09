@@ -29,7 +29,7 @@ public class PixelEmuDriver implements WebDriverProvider {
                 .setAppWaitActivity("*");
 
         try {
-            URL url = new URL("http://localhost:4723/wd/hub");
+            URL url = new URL(emuConfig.hubUrl());
 
             return new AndroidDriver(url, options);
         } catch (Exception e) {

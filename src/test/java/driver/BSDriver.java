@@ -1,7 +1,7 @@
 package driver;
 
 import com.codeborne.selenide.WebDriverProvider;
-import config.WikiConfig;
+import config.BrowserstackConfig;
 import org.aeonbits.owner.ConfigFactory;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.MutableCapabilities;
@@ -13,7 +13,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 public class BSDriver implements WebDriverProvider {
-    private final WikiConfig config = ConfigFactory.create(WikiConfig.class, System.getProperties());
+    private final BrowserstackConfig config = ConfigFactory.create(BrowserstackConfig.class, System.getProperties());
 
     @Nonnull
     @Override
@@ -30,7 +30,7 @@ public class BSDriver implements WebDriverProvider {
 
         try {
             return new RemoteWebDriver(
-                    new URL("https://hub.browserstack.com/wd/hub"), caps);
+                    new URL(config.hubUrl()), caps);
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
         }

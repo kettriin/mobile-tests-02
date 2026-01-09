@@ -29,7 +29,7 @@ public class RealDriver implements WebDriverProvider {
                 .setAppWaitActivity("*");
 
         try {
-            URL url = new URL("http://localhost:4723/wd/hub");
+            URL url = new URL(config.hubUrl());
 
             return new AndroidDriver(url, options);
         } catch (Exception e) {
